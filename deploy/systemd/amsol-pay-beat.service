@@ -1,0 +1,20 @@
+[Unit]
+Description=Amsol Pay Celery beat
+Wants=network-online.target redis-server.service
+After=network-online.target redis-server.service
+
+[Service]
+Type=simple
+User=bitnami
+Group=bitnami
+WorkingDirectory=/opt/bitnami/projects/amsol_pay
+Environment=DJANGO_SETTINGS_MODULE=amsolpay.settings
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/bitnami/projects/amsol_pay/venv/bin/celery -A amsolpay beat --loglevel=INFO --schedule=/opt/bitnami/projects/amsol_pay/celerybeat-schedule
+Restart=always
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target
